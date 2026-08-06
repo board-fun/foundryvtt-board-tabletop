@@ -1,80 +1,56 @@
-VFX_Sorcerer.png
-size:2048,2048
+Sorcerer.png
+size:2048,512
 format:RGBA4444
 filter:Linear,Linear
 pma:true
+scale:0.25
 3-Idle
-bounds:1500,1109,290,287
+bounds:2,208,290,287
 offsets:164,157,612,614
+Aura 1
+bounds:1405,222,273,273
+offsets:4,4,281,281
+Aura 2
+bounds:1130,222,273,273
+offsets:4,4,281,281
+Aura 3
+bounds:852,218,277,276
+offsets:2,3,281,281
 rotate:90
 Inner Ring
-bounds:1154,1401,643,603
-offsets:1,1,645,605
-rotate:90
+bounds:173,55,161,151
 Inner Ring Glow
-bounds:888,194,677,646
-offsets:4,5,685,654
-rotate:90
+bounds:2,44,169,162
+offsets:1,1,171,164
 Mid Ring
-bounds:2,2,884,869
-offsets:1,1,886,871
-Orb
-bounds:1346,909,161,161
-Orb glow
-bounds:1154,1072,344,327
-Particle
-bounds:1300,11,159,181
-offsets:17,7,180,192
-Ring Orb
-bounds:888,27,218,165
-Rune 1
-bounds:1154,912,190,158
-offsets:2,4,194,163
-Rune 2
-bounds:1108,34,190,158
-offsets:2,3,194,163
-Star
-bounds:1461,121,44,71
-offsets:2,5,48,78
-Stars
-bounds:2,873,1150,1171
-offsets:6,1,1174,1174
-
-VFX_Sorcerer_2.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-Aura 1
-bounds:2,2,1093,1093
-offsets:15,16,1123,1123
+bounds:1130,2,222,218
 Mid Ring Glow
-bounds:2,1097,936,929
-offsets:1,1,938,935
-
-VFX_Sorcerer_3.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+bounds:1680,222,235,233
+offsets:0,0,235,234
+rotate:90
+Orb
+bounds:230,13,40,40
+Orb glow
+bounds:336,127,86,82
 Outer Ring
-bounds:2,2,1116,1106
-offsets:6,8,1128,1120
-
-VFX_Sorcerer_4.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-Aura 2
-bounds:2,2,1093,1093
-offsets:15,16,1123,1123
-
-VFX_Sorcerer_5.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-Aura 3
-bounds:2,2,1105,1105
-offsets:9,10,1123,1123
+bounds:573,215,280,277
+offsets:1,2,282,280
+rotate:90
+Particle
+bounds:100,2,40,45
+offsets:4,2,45,48
+rotate:90
+Ring Orb
+bounds:173,12,55,41
+Rune 1
+bounds:51,2,47,40
+offsets:1,1,49,41
+Rune 2
+bounds:2,2,47,40
+offsets:1,1,49,41
+Star
+bounds:147,23,12,19
+offsets:0,1,12,20
+Stars
+bounds:294,211,277,284
+offsets:8,5,294,294

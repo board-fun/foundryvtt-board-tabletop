@@ -17,18 +17,18 @@ const DEBUG = false;
 
 /**
  * Build tag for this module script. `deploy.sh` runs a global replace of the
- * `b509` placeholder with the deploy build number (e.g. "b364").
+ * `b535` placeholder with the deploy build number (e.g. "b364").
  * Logged at init and included in the boot diagnostics so we can confirm the
  * device is running the expected build.
  *
  * NOTE: the guard below intentionally tests the bare substring "MODULE_BUILD"
- * (no surrounding underscores) so the deploy `sed s|b509|...|g`
+ * (no surrounding underscores) so the deploy `sed s|b535|...|g`
  * does NOT rewrite it. Un-deployed: placeholder still contains it -> "dev".
  * Deployed: placeholder became e.g. "b364", no longer contains it -> "b364".
  */
-const MODULE_BUILD_VERSION = "b509".includes("MODULE_BUILD")
+const MODULE_BUILD_VERSION = "b535".includes("MODULE_BUILD")
   ? "dev"
-  : "b509";
+  : "b535";
 
 /** Exposed for Playtable boot probes before `collectBootSnapshot` exists. */
 if (typeof globalThis !== "undefined") {
@@ -341,10 +341,11 @@ function readActiveSceneMap() {
     width: w,
     height: h,
     sceneId: scene.id,
-    gridSize: canvas.grid?.size ?? 100,
+    gridSize: canvas.grid?.size ?? scene.grid?.size ?? 100,
     gridDistance: scene.grid?.distance ?? 5,
     gridUnits: scene.grid?.units ?? "ft",
     gridDiagonals: readGridDiagonals(),
+    gridVisible: readGridVisible(),
     background,
   };
 }
@@ -363,6 +364,27 @@ function readGridDiagonals() {
     return "555";
   } catch (e) {
     return "555";
+  }
+}
+
+/**
+ * True when the active scene uses a square grid the GM can see (opacity > 0).
+ * Hex / gridless scenes stay off — the Board only paints square grids for now.
+ */
+function readGridVisible() {
+  try {
+    const grid = canvas?.grid;
+    const sceneGrid = canvas?.scene?.grid;
+    const type = grid?.type ?? sceneGrid?.type;
+    // CONST.GRID_TYPES.SQUARE === 1
+    const isSquare =
+      grid?.isSquare === true || type === 1 || type === "square";
+    if (!isSquare) return false;
+    if (grid?.isGridless === true || type === 0) return false;
+    const alpha = Number(grid?.alpha ?? sceneGrid?.alpha ?? 0);
+    return Number.isFinite(alpha) && alpha > 0;
+  } catch (_) {
+    return false;
   }
 }
 
@@ -496,8 +518,8 @@ function ensurePhaserGameRunning() {
 }
 
 /** Relative to `/modules/board-tabletop/game/` — deploy.sh rewrites the hash. */
-const PHASER_GAME_BUNDLE = "assets/index-D18_Acad.js";
-const PHASER_GAME_STYLES = "assets/index-Df8zXMah.css";
+const PHASER_GAME_BUNDLE = "assets/index-Ckbvj1_0.js";
+const PHASER_GAME_STYLES = "assets/index-CR3qmC7w.css";
 const PHASER_GAME_STYLES_LINK_ID = "board-phaser-game-styles";
 
 let cssInjectPromise = null;
@@ -754,6 +776,72 @@ function representedActorDisplayName(actor, doc, useActorName) {
   return String(doc?.name ?? actor?.name ?? "").trim();
 }
 
+/**
+ * Foundry `texture.tint` → Phaser multiply tint (0xRRGGBB).
+ * Accepts ColorField CSS strings, numeric colors, or Foundry Color objects.
+ * Null / empty / unparsable → white (no visible tint).
+ */
+function readTokenTint(doc) {
+  try {
+    const raw = doc?.texture?.tint ?? null;
+    if (raw == null || raw === "") return 0xffffff;
+    if (typeof raw === "number" && Number.isFinite(raw)) return raw & 0xffffff;
+    if (typeof raw === "object") {
+      if (typeof raw.value === "number" && Number.isFinite(raw.value)) {
+        return raw.value & 0xffffff;
+      }
+      if (typeof raw.css === "string") {
+        return parseCssHexColor(raw.css) ?? 0xffffff;
+      }
+    }
+    if (typeof raw === "string") return parseCssHexColor(raw) ?? 0xffffff;
+  } catch (_) {
+    /* ignore */
+  }
+  return 0xffffff;
+}
+
+/** @param {string} s @returns {number | null} */
+function parseCssHexColor(s) {
+  const t = String(s).trim();
+  if (!t) return null;
+  const hex = t.startsWith("#") ? t.slice(1) : t;
+  if (/^[0-9a-fA-F]{6}$/.test(hex)) return parseInt(hex, 16);
+  if (/^[0-9a-fA-F]{3}$/.test(hex)) {
+    return parseInt(
+      hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2],
+      16,
+    );
+  }
+  return null;
+}
+
+/**
+ * Foundry token Appearance → Board fields: absolute scale, mirrors, anchor, opacity.
+ * Modern Foundry encodes mirror as negative `texture.scaleX/Y`; older builds used
+ * boolean `mirrorX` / `mirrorY`.
+ */
+function readTokenTextureAppearance(doc) {
+  const tex = doc?.texture ?? {};
+  const rawSx = Number(tex.scaleX);
+  const rawSy = Number(tex.scaleY);
+  const sx = Number.isFinite(rawSx) && rawSx !== 0 ? rawSx : 1;
+  const sy = Number.isFinite(rawSy) && rawSy !== 0 ? rawSy : 1;
+  const ax = Number(tex.anchorX);
+  const ay = Number(tex.anchorY);
+  const alphaRaw = Number(doc?.alpha);
+  return {
+    scaleX: Math.abs(sx),
+    scaleY: Math.abs(sy),
+    mirror: !!(tex.mirrorX) || sx < 0,
+    mirrorY: !!(tex.mirrorY) || sy < 0,
+    anchorX: Number.isFinite(ax) ? ax : 0.5,
+    anchorY: Number.isFinite(ay) ? ay : 0.5,
+    alpha:
+      Number.isFinite(alphaRaw) ? Math.min(1, Math.max(0, alphaRaw)) : 1,
+  };
+}
+
 function readTokensFromCanvas() {
   if (!canvas?.ready || !canvas.scene || !canvas.tokens) return null;
   const scene = canvas.scene;
@@ -795,7 +883,9 @@ function readTokensFromCanvas() {
         actorType: actor?.type ?? "",
         subtitle: tokenSubtitle(actor, doc),
         disposition: tokenDispositionLabel(doc),
-        mirror: !!(doc.texture?.mirrorX),
+        ...readTokenTextureAppearance(doc),
+        /** Phaser multiply tint 0xRRGGBB from Foundry `texture.tint` (white = none). */
+        tint: readTokenTint(doc),
         elevation: Number(doc.elevation) || 0,
         hp: worldActor ? readActorHpLabel(worldActor) : null,
       });
@@ -1219,7 +1309,13 @@ function refreshSceneBridge() {
   const changed =
     !state.lastSceneInfo ||
     state.lastSceneInfo.sceneId !== info.sceneId ||
-    state.lastSceneInfo.url !== info.url;
+    state.lastSceneInfo.url !== info.url ||
+    state.lastSceneInfo.gridSize !== info.gridSize ||
+    state.lastSceneInfo.gridVisible !== info.gridVisible ||
+    state.lastSceneInfo.background?.x !== info.background?.x ||
+    state.lastSceneInfo.background?.y !== info.background?.y ||
+    state.lastSceneInfo.background?.width !== info.background?.width ||
+    state.lastSceneInfo.background?.height !== info.background?.height;
 
   state.lastSceneInfo = info;
   if (changed) {

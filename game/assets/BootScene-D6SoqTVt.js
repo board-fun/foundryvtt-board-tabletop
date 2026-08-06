@@ -1,1 +1,0 @@
-import{Scene as o}from"./phaser-DMjGVukU.js";import{S as t}from"./index-D18_Acad.js";import"./react-vendor-_foh5iaC.js";class p extends o{constructor(){super({key:"Boot"})}preload(){for(const e of t)this.load.audio(e.key,e.url)}create(){this.scene.start("Game")}}export{p as BootScene};

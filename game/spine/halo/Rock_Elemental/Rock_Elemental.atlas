@@ -1,0 +1,48 @@
+Rock_Elemental.png
+size:1024,512
+format:RGBA4444
+filter:Linear,Linear
+pma:true
+scale:0.25
+3-Idle
+bounds:2,153,287,287
+Big_Rock
+bounds:153,35,51,73
+Dune_Exterior
+bounds:291,205,230,235
+Dune_Interior
+bounds:291,29,180,174
+Dust1
+bounds:153,110,103,41
+offsets:2,1,111,43
+Exterior_Ring
+bounds:523,205,211,210
+offsets:1,1,213,212
+rotate:90
+Interior_Ring
+bounds:2,2,149,149
+Interior_Ring_Glow
+bounds:735,48,170,171
+offsets:2,2,173,175
+rotate:90
+Medium_Rock
+bounds:206,60,41,48
+Rifts
+bounds:735,220,196,196
+Ring
+bounds:153,10,23,23
+Sand 1
+bounds:153,2,7,6
+offsets:1,0,8,6
+Sand 2
+bounds:305,193,16,10
+Sand 3
+bounds:291,172,11,15
+Sand 4
+bounds:178,14,9,9
+Sand 5
+bounds:178,25,12,8
+Sand 6
+bounds:291,189,12,14
+Sand 7
+bounds:178,5,8,7

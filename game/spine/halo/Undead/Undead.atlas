@@ -1,71 +1,43 @@
-undead.png
-size:2048,2048
+Undead.png
+size:1024,256
 format:RGBA4444
 filter:Linear,Linear
 pma:true
-Bone Big
-bounds:924,679,163,95
-Bone Small
-bounds:924,776,87,73
-Inner circle 1
-bounds:924,2,670,675
-offsets:2,2,674,680
-Skull 1
-bounds:1348,1490,167,141
-offsets:0,78,167,219
-Skull 2
-bounds:1115,1428,231,203
-offsets:32,19,406,255
-crack 1
-bounds:2,922,1111,1124
-offsets:1,1,1113,1126
-outer Circle 1
-bounds:2,2,918,920
-offsets:4,4,927,929
-rotate:90
-smoke 1
-bounds:1596,313,329,364
-offsets:11,4,348,378
-smoke 3
-bounds:1114,679,733,569
-offsets:10,5,746,583
-rotate:90
-smoke2
-bounds:1115,1633,509,413
-offsets:1,2,512,417
-
-undead_2.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-aura
-bounds:2,2,1049,1051
-offsets:7,5,1061,1061
-
-undead_3.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-crack 2
-bounds:2,2,1109,1114
-offsets:2,5,1113,1123
-
-undead_4.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+scale:0.15
 3-Idle
-bounds:2,2,1101,1105
-offsets:636,663,2382,2434
-
-undead_5.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+bounds:171,83,166,166
+offsets:95,99,357,365
+Bone Big
+bounds:81,7,24,14
+Bone Small
+bounds:2,2,13,11
 Diamond 1
-bounds:2,2,1101,1105
-offsets:1,1,1103,1107
+bounds:339,83,165,166
+Inner circle 1
+bounds:831,7,101,102
+rotate:90
+Skull 1
+bounds:132,9,25,22
+offsets:0,11,25,33
+Skull 2
+bounds:132,48,34,30
+offsets:5,3,61,38
+aura
+bounds:672,92,157,157
+offsets:1,1,159,159
+crack 1
+bounds:2,80,167,169
+crack 2
+bounds:506,84,165,164
+offsets:1,2,167,168
+rotate:90
+outer Circle 1
+bounds:831,110,139,139
+smoke 1
+bounds:81,23,49,55
+offsets:2,1,52,57
+smoke 3
+bounds:672,5,108,85
+offsets:2,1,112,87
+smoke2
+bounds:2,15,77,63

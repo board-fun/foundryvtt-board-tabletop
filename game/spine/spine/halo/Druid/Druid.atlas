@@ -1,61 +1,38 @@
-VFX_Druid.png
-size:2048,2048
+Druid.png
+size:2048,512
 format:RGBA4444
 filter:Linear,Linear
 pma:true
+scale:0.25
 1-Idle
-bounds:1159,1051,288,288
+bounds:293,65,289,289
 offsets:122,122,528,530
 Halo 1
-bounds:2,2,792,792
-offsets:9,9,810,810
+bounds:1663,155,199,199
+offsets:2,2,203,203
 Halo 2
-bounds:1159,1341,610,610
-offsets:2,2,614,614
-Inner Halo 2
-bounds:796,100,694,694
-offsets:4,4,702,702
-Leaf 3
-bounds:1159,846,217,203
-offsets:4,5,227,211
-Outer Halo 2
-bounds:2,796,1155,1155
-offsets:10,10,1168,1171
-
-VFX_Druid_2.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+bounds:1864,24,154,154
 Inner Halo 1
-bounds:2,429,602,602
-offsets:1,1,604,604
-Thorne 1
-bounds:606,2,1036,1029
-
-VFX_Druid_3.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-Thorne 2
-bounds:2,2,1118,1105
-offsets:8,8,1133,1121
-
-VFX_Druid_4.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+bounds:1663,2,151,151
+Inner Halo 2
+bounds:1864,180,174,174
+offsets:1,1,176,176
+Leaf 3
+bounds:2,13,55,50
+offsets:1,2,57,53
 Outer Halo 1
-bounds:2,2,1073,1072
-offsets:1,2,1075,1075
-
-VFX_Druid_5.png
-size:2048,2048
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+bounds:1133,85,269,269
+Outer Halo 2
+bounds:2,65,289,289
+offsets:2,3,292,293
+Thorne 1
+bounds:1404,95,259,257
+rotate:90
+Thorne 2
+bounds:584,74,280,276
+offsets:2,2,283,280
+rotate:90
 Thorne 3
-bounds:2,2,1082,1072
-offsets:6,6,1094,1084
+bounds:862,82,272,269
+offsets:1,1,274,271
+rotate:90

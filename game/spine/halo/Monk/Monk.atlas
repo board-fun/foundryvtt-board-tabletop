@@ -1,49 +1,44 @@
-monk.png
-size:2048,2048
+Monk.png
+size:1024,512
 format:RGBA4444
 filter:Linear,Linear
 pma:true
+scale:0.25
 3-idle
-bounds:1717,630,278,278
+bounds:2,205,278,278
 offsets:76,87,446,455
 BgLight
-bounds:2,910,1087,1103
-offsets:1,13,1099,1121
+bounds:282,207,272,276
+offsets:0,3,275,280
 Candle
-bounds:1717,536,36,92
+bounds:236,18,9,23
 Candle light
-bounds:1352,997,157,190
-offsets:4,9,164,221
+bounds:184,86,39,48
+offsets:1,2,41,55
 Fire
-bounds:1634,1097,64,90
+bounds:217,32,16,23
 Firefly
-bounds:1352,955,41,40
+bounds:2,8,10,10
 Firefly GLow
-bounds:1511,1066,121,121
-offsets:7,7,134,135
+bounds:184,18,31,30
+offsets:2,2,34,34
 Lantern 1
-bounds:1509,910,138,139
+bounds:184,49,35,35
 Lantern 2
-bounds:1644,910,68,93
+bounds:217,7,17,23
 Lantern Light
-bounds:1091,921,259,266
+bounds:184,136,65,67
 Light Ring
-bounds:911,70,838,804
-offsets:1,8,840,821
+bounds:785,207,210,201
+offsets:0,2,210,205
 rotate:90
 Ring 1
-bounds:1091,1189,824,811
-offsets:4,3,829,818
-rotate:90
+bounds:282,2,206,203
+offsets:1,1,207,205
 Ring 2
-bounds:2,2,907,906
-offsets:6,8,920,922
-
-monk_2.png
-size:1024,1024
-format:RGBA4444
-filter:Linear,Linear
-pma:true
+bounds:556,207,228,227
+offsets:1,2,230,231
+rotate:90
 Ring 3
-bounds:2,2,716,729
-offsets:6,5,728,744
+bounds:2,20,180,183
+offsets:1,1,182,186

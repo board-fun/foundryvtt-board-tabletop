@@ -1,69 +1,59 @@
 Rogue.png
-size:2048,2048
+size:1024,512
 format:RGBA4444
 filter:Linear,Linear
 pma:true
+scale:0.25
 3-Idle
-bounds:2,712,1186,1134
-offsets:160,177,1499,1490
+bounds:2,115,297,284
+offsets:40,44,375,373
+Aura
+bounds:301,159,240,240
+offsets:2,2,244,244
 Coin
-bounds:337,152,69,70
-offsets:2,3,73,76
+bounds:235,37,18,18
+offsets:0,1,18,19
 Dagger
-bounds:235,4,100,218
-offsets:1,2,102,222
+bounds:535,47,26,56
 Inner Glow
-bounds:1190,1170,676,676
-offsets:5,3,686,682
+bounds:543,229,170,169
+offsets:1,1,172,171
+rotate:90
+Outer Ring 2
+bounds:2,2,111,115
+rotate:90
+Outer Ring 3
+bounds:418,46,111,115
+rotate:90
 Outer Ring 4
-bounds:1503,222,442,457
-offsets:2,1,445,459
+bounds:301,46,111,115
+rotate:90
+Outer_Ring 1
+bounds:119,2,111,114
+rotate:90
 Outer_Ring_Glow 1
-bounds:1003,193,486,498
-offsets:6,4,496,507
+bounds:797,105,122,125
+offsets:1,1,124,127
 rotate:90
 Outer_Ring_Glow 2
-bounds:1190,681,487,498
-offsets:6,5,497,507
-rotate:90
+bounds:714,229,122,125
+offsets:1,1,124,127
 Outer_Ring_Glow 3
-bounds:503,224,486,498
-offsets:4,4,496,506
+bounds:670,105,122,125
+offsets:1,1,124,127
 rotate:90
 Outer_Ring_Glow 4
-bounds:2,224,486,499
-offsets:4,4,496,507
+bounds:543,105,122,125
+offsets:1,1,124,127
 rotate:90
 Ring 2
-bounds:2,2,231,220
-offsets:3,2,237,224
+bounds:235,57,58,56
+offsets:1,0,59,56
 Rock1
-bounds:1062,681,16,12
-offsets:1,1,19,14
+bounds:235,13,5,4
 Rock2
-bounds:1039,685,21,25
-offsets:1,1,23,27
+bounds:235,19,6,7
 Rock3
-bounds:1003,684,34,26
-offsets:1,1,37,28
+bounds:235,28,9,7
 Rock4
-bounds:1062,695,13,15
-offsets:1,1,15,17
-
-Rogue_2.png
-size:2048,1024
-format:RGBA4444
-filter:Linear,Linear
-pma:true
-Aura
-bounds:890,2,957,955
-offsets:10,11,977,977
-Outer Ring 2
-bounds:2,502,442,455
-offsets:1,1,445,458
-Outer Ring 3
-bounds:446,501,442,456
-offsets:2,1,445,458
-Outer_Ring 1
-bounds:2,45,442,455
-offsets:1,1,445,457
+bounds:235,7,4,4

@@ -1,0 +1,88 @@
+Fire_Elemental.png
+size:2048,512
+format:RGBA4444
+filter:Linear,Linear
+pma:true
+scale:0.25
+3-Idle
+bounds:2,2,290,297
+offsets:107,104,505,503
+Crack4
+bounds:1277,21,61,61
+Fire_Fx
+bounds:572,43,234,256
+Fire_Ring3
+bounds:294,19,276,280
+offsets:1,0,279,280
+Fire_Transition
+bounds:1402,26,74,56
+offsets:1,0,75,56
+Fireball
+bounds:572,3,38,38
+Fireball_Glow
+bounds:1340,22,60,60
+offsets:1,1,62,62
+Ring2
+bounds:1277,84,215,215
+Rock 1
+bounds:317,3,6,7
+Rock 10
+bounds:325,4,6,6
+Rock 11
+bounds:351,3,2,2
+Rock 12
+bounds:346,2,3,3
+Rock 2
+bounds:340,2,4,3
+Rock 3
+bounds:308,3,7,7
+Rock 4
+bounds:388,12,4,4
+Rock 5
+bounds:382,5,4,5
+Rock 6
+bounds:367,2,4,4
+Rock 7
+bounds:376,12,6,5
+Rock 8
+bounds:367,8,7,9
+Rock 9
+bounds:333,4,5,6
+Rock_Particles1
+bounds:308,12,34,5
+offsets:0,0,34,52
+Rock_Particles2
+bounds:376,5,4,5
+offsets:0,4,4,9
+Rock_Particles3
+bounds:710,19,19,22
+Rock_Particles4
+bounds:746,24,12,17
+Rock_Particles5
+bounds:686,17,22,24
+Rock_Particles6
+bounds:294,2,12,15
+Rock_Particles7
+bounds:344,7,10,10
+Rock_Particles8
+bounds:731,18,13,23
+offsets:0,0,13,24
+Rock_Particles9
+bounds:356,7,9,10
+offsets:0,1,9,11
+Seal1
+bounds:808,43,237,236
+offsets:0,1,237,238
+rotate:90
+Seal2
+bounds:1046,51,229,229
+Smoke 3
+bounds:1494,161,138,107
+offsets:0,0,139,107
+rotate:90
+Spike Fire
+bounds:651,7,33,34
+offsets:1,1,34,36
+Spike_Glow
+bounds:612,3,37,38
+offsets:1,1,39,40
