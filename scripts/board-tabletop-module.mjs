@@ -17,18 +17,18 @@ const DEBUG = false;
 
 /**
  * Build tag for this module script. `deploy.sh` runs a global replace of the
- * `b535` placeholder with the deploy build number (e.g. "b364").
+ * `b548` placeholder with the deploy build number (e.g. "b364").
  * Logged at init and included in the boot diagnostics so we can confirm the
  * device is running the expected build.
  *
  * NOTE: the guard below intentionally tests the bare substring "MODULE_BUILD"
- * (no surrounding underscores) so the deploy `sed s|b535|...|g`
+ * (no surrounding underscores) so the deploy `sed s|b548|...|g`
  * does NOT rewrite it. Un-deployed: placeholder still contains it -> "dev".
  * Deployed: placeholder became e.g. "b364", no longer contains it -> "b364".
  */
-const MODULE_BUILD_VERSION = "b535".includes("MODULE_BUILD")
+const MODULE_BUILD_VERSION = "b548".includes("MODULE_BUILD")
   ? "dev"
-  : "b535";
+  : "b548";
 
 /** Exposed for Playtable boot probes before `collectBootSnapshot` exists. */
 if (typeof globalThis !== "undefined") {
@@ -49,6 +49,8 @@ let lastGlyphBindingSceneId = null;
 const glyphContactToTokenId = new Map();
 /** contactId -> last apply time (ms) */
 const glyphLastSocketApply = new Map();
+/** contactId -> highest seq applied (skip stale overlapping drag samples) */
+const glyphLastAppliedSeq = new Map();
 /** contactId -> coalesced drag payload while throttling (apply latest, never reject for speed) */
 const glyphMoveQueue = new Map();
 
@@ -368,8 +370,9 @@ function readGridDiagonals() {
 }
 
 /**
- * True when the active scene uses a square grid the GM can see (opacity > 0).
- * Hex / gridless scenes stay off — the Board only paints square grids for now.
+ * True when the active scene uses a square grid. Hex / gridless stay off —
+ * the Board only paints square grids. Visibility on the table is Options →
+ * Show Grid, not Foundry's GM grid opacity.
  */
 function readGridVisible() {
   try {
@@ -381,8 +384,7 @@ function readGridVisible() {
       grid?.isSquare === true || type === 1 || type === "square";
     if (!isSquare) return false;
     if (grid?.isGridless === true || type === 0) return false;
-    const alpha = Number(grid?.alpha ?? sceneGrid?.alpha ?? 0);
-    return Number.isFinite(alpha) && alpha > 0;
+    return true;
   } catch (_) {
     return false;
   }
@@ -518,8 +520,8 @@ function ensurePhaserGameRunning() {
 }
 
 /** Relative to `/modules/board-tabletop/game/` — deploy.sh rewrites the hash. */
-const PHASER_GAME_BUNDLE = "assets/index-Ckbvj1_0.js";
-const PHASER_GAME_STYLES = "assets/index-CR3qmC7w.css";
+const PHASER_GAME_BUNDLE = "assets/index-B-5BPNGt.js";
+const PHASER_GAME_STYLES = "assets/index-hBd8-K8A.css";
 const PHASER_GAME_STYLES_LINK_ID = "board-phaser-game-styles";
 
 let cssInjectPromise = null;
@@ -1687,6 +1689,18 @@ function nearestLegalCenter(token, doc, targetCenterX, targetCenterY, mode) {
 
 /** @param {{ contactId: number, seq: number, ok: boolean, message?: string, toUserId: string }} payload */
 function emitGlyphMoveResult(payload) {
+  if (isSupersededGlyphSeq(payload.contactId, payload.seq)) return;
+  const result = {
+    contactId: payload.contactId,
+    seq: payload.seq,
+    ok: payload.ok,
+    message: payload.message ?? "",
+  };
+  // Phaser runs in the Board client. `game.socket.emit` does not echo to the
+  // sender, so if this client is the intended recipient, notify locally.
+  if (!payload.toUserId || payload.toUserId === game.userId) {
+    notifyGlyphMoveResultListeners(result);
+  }
   if (!game?.socket) return;
   game.socket.emit(SOCKET_EVENT, {
     type: "glyphMoveResult",
@@ -1696,6 +1710,17 @@ function emitGlyphMoveResult(payload) {
     message: payload.message ?? "",
     toUserId: payload.toUserId,
   });
+}
+
+function isSupersededGlyphSeq(contactId, seq) {
+  if (!(seq > 0)) return false;
+  return seq < (glyphLastAppliedSeq.get(contactId) ?? 0);
+}
+
+function markGlyphSeqApplied(contactId, seq) {
+  if (!(seq > 0)) return;
+  const latest = glyphLastAppliedSeq.get(contactId) ?? 0;
+  if (seq >= latest) glyphLastAppliedSeq.set(contactId, seq);
 }
 
 function notifyGlyphMoveResultListeners(result) {
@@ -1747,6 +1772,7 @@ async function applyGlyphToFoundryFromSocket(data) {
   if (lastGlyphBindingSceneId !== sceneId) {
     for (const cid of glyphMoveQueue.keys()) clearGlyphMoveQueue(cid);
     glyphContactToTokenId.clear();
+    glyphLastAppliedSeq.clear();
     lastGlyphBindingSceneId = sceneId;
   }
 
@@ -1766,6 +1792,7 @@ async function applyGlyphToFoundryFromSocket(data) {
     const tid = glyphContactToTokenId.get(contactId);
     glyphContactToTokenId.delete(contactId);
     glyphLastSocketApply.delete(contactId);
+    glyphLastAppliedSeq.delete(contactId);
     if (tid) {
       const t = findCanvasTokenById(tid);
       const a = t?.actor;
@@ -1790,6 +1817,8 @@ async function applyGlyphMoveInner(data) {
   const fromUserId = data.fromUserId;
   const seq = Number.isFinite(data.seq) ? data.seq : 0;
 
+  if (isSupersededGlyphSeq(contactId, seq)) return;
+  markGlyphSeqApplied(contactId, seq);
   glyphLastSocketApply.set(contactId, Date.now());
 
   const pcTokenIds = getBindablePcTokenIds();
@@ -1891,6 +1920,7 @@ async function applyGlyphMoveInner(data) {
         const lx = legal.x - w / 2;
         const ly = legal.y - h / 2;
         try {
+          if (isSupersededGlyphSeq(contactId, seq)) return;
           // animate:false — the token icon must POP to the new spot, not tween.
           await doc.update({ x: lx, y: ly, rotation }, { animate: false });
           scheduleTokensRefresh();
@@ -1924,6 +1954,7 @@ async function applyGlyphMoveInner(data) {
   }
 
   try {
+    if (isSupersededGlyphSeq(contactId, seq)) return;
     // animate:false — the token icon must POP to the new spot, not tween.
     await doc.update({ x, y, rotation }, { animate: false });
     scheduleTokensRefresh();
@@ -2155,6 +2186,7 @@ function installGlobalBridge() {
           placementOrdinal: payload.placementOrdinal,
           ended: !!payload.ended,
           seq: Number.isFinite(payload.seq) ? payload.seq : 0,
+          placeMove: !!payload.placeMove,
         });
       } catch (e) {
         debugLog("reportGlyphState", e);
